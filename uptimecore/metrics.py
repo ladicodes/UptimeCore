@@ -107,7 +107,6 @@ class MetricsCollector:
         self.containers: dict[str, ContainerMetrics] = {}
         self.container_error: str | None = None
         self.warnings: list[str] = []
-        psutil.cpu_percent(interval=None)  # prime the counter; the first reading is meaningless
 
     def collect_once(self) -> None:
         host = collect_host_metrics(self.config.disk_path)
@@ -125,6 +124,9 @@ class MetricsCollector:
 
     def start(self, stop: threading.Event) -> threading.Thread:
         def loop() -> None:
+            # psutil measures CPU between calls; take a short baseline so the
+            # first reading is real rather than 0.0.
+            psutil.cpu_percent(interval=0.5)
             while not stop.is_set():
                 try:
                     self.collect_once()
