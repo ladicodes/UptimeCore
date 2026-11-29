@@ -1,6 +1,6 @@
 # Interview Guide
 
-Fifteen short questions and answers about how UptimeCore works and why it is built this way. Numbers come from the measured demo runs in the [README](../README.md#demonstration-results-measured).
+Fifteen short questions and answers about how UptimeCore works and why it is built this way. Numbers come from the measured demo runs in the [README](../README.md#results).
 
 ## Health checks and traffic
 
