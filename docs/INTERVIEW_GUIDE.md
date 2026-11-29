@@ -97,7 +97,7 @@ In production you'd run the orchestrator's own probes (Kubernetes liveness and r
 | `ps aux \| grep gunicorn` | Is the process running, its PID and user | gunicorn runs as `appuser`, not root |
 | `top` / `htop` (`top -o cpu` on macOS) | Live CPU and memory per process | Spot what's loading the host |
 | `df -h` | Disk usage per filesystem | `df -h /System/Volumes/Data` on macOS |
-| `free -h` | Memory, including reclaimable cache (Linux) | `docker exec uptimecore-app1 free -h`, run inside the Linux VM |
+| `free -h` | Memory, including reclaimable cache (Linux) | On macOS + Colima, run `colima ssh -- free -h` to see Docker's VM (the slim app image has no `free`) |
 | `ss -tlnp` | Listening TCP sockets and their owners (Linux) | Is anything listening on :5000? |
 | `lsof -nP -iTCP:5001 -sTCP:LISTEN` | `ss` equivalent on macOS | Which process owns the published port |
 | `curl -sS -w '%{http_code} %{time_total}s\n' http://127.0.0.1:5001/health` | Status and latency of one check | A manual health check |
