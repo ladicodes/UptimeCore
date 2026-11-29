@@ -4,4 +4,8 @@ __pycache__/
 .pytest_cache/
 logs/
 docs/demo-results/traffic.json
+docs/demo-results/latest.md
+*.log
+.env
+.docker/
 .DS_Store
