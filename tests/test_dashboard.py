@@ -27,3 +27,12 @@ def test_dashboard_renders_all_sections(make_monitor, config):
                      "Host memory 95%", "recovered"):
         assert expected in out, expected
 
+
+def test_dashboard_tolerates_incomplete_log_records(make_monitor, config):
+    # A valid-JSON line missing fields (e.g. hand-edited) must not crash rendering.
+    config.incident_log.write_text('{"service": "app1"}\n{"detected_at": "not-a-date"}\n')
+    mon, _, _ = make_monitor()
+    met = {"host": None, "containers": {}, "container_error": "docker CLI not found", "warnings": []}
+    console = Console(record=True, width=160)
+    console.print(render(mon.snapshot(), met, config))
+    assert "app1" in console.export_text()

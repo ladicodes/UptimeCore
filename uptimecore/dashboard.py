@@ -40,10 +40,15 @@ def _uptime(seconds: float) -> str:
     return f"{days}d {hours}h {rem // 60}m"
 
 
+def _secs(value) -> str:
+    return "-" if not isinstance(value, (int, float)) else f"{value:.1f}s"
+
+
 def _clock(iso_ts: str | None) -> str:
-    if not iso_ts:
+    try:
+        return datetime.fromisoformat(iso_ts).astimezone().strftime("%H:%M:%S")
+    except (TypeError, ValueError):
         return "-"
-    return datetime.fromisoformat(iso_ts).astimezone().strftime("%H:%M:%S")
 
 
 def render(mon: dict, met: dict, config) -> Group:
@@ -100,14 +105,16 @@ def render(mon: dict, met: dict, config) -> Group:
     history = Table(title=f"Recent incidents ({config.incident_log})", expand=True)
     for col in ("Detected", "Service", "Reason", "Action", "Outcome", "Detect", "Recover", "Downtime*"):
         history.add_column(col)
+    # Records come from a file on disk, so tolerate missing or odd fields
+    # instead of letting one bad line crash the dashboard (and the monitor).
     for inc in reversed(mon["recent_incidents"][-5:]):
-        outcome = inc["recovery_outcome"]
-        downtime = inc.get("observed_downtime_seconds")
+        outcome = str(inc.get("recovery_outcome", "?"))
         history.add_row(
-            _clock(inc["detected_at"]), inc["service"], inc["failure_reason"] or "",
-            inc["recovery_action"], Text(outcome, style="green" if outcome == "recovered" else "red"),
-            f"{inc['detection_seconds']:.1f}s", f"{inc['recovery_duration_seconds']:.1f}s",
-            "-" if downtime is None else f"{downtime:.1f}s",
+            _clock(inc.get("detected_at")), str(inc.get("service", "?")),
+            str(inc.get("failure_reason") or ""), str(inc.get("recovery_action", "?")),
+            Text(outcome, style="green" if outcome == "recovered" else "red"),
+            _secs(inc.get("detection_seconds")), _secs(inc.get("recovery_duration_seconds")),
+            _secs(inc.get("observed_downtime_seconds")),
         )
     if not mon["recent_incidents"]:
         history.add_row("-", "no incidents recorded", "", "", "", "", "", "")
