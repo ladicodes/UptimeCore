@@ -9,3 +9,13 @@ docs/demo-results/latest.md
 .env
 .docker/
 .DS_Store
+
+# Personal notes, interview preparation and career material: keep these outside the repository
+personal/
+private/
+notes/
+*[Ii]nterview*.md
+*INTERVIEW*.md
+*[Rr]esume*.md
+*RESUME*.md
+*.private.md

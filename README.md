@@ -113,11 +113,15 @@ uptimecore/
 ├── tests/                   # unit tests (mocked) and tests/integration (real Docker)
 ├── docs/
 │   ├── INCIDENT_REPORT.md   # post-incident report from a measured demo run
-│   ├── INTERVIEW_GUIDE.md   # 15 technical Q&As and Linux troubleshooting commands
 │   └── demo-results/        # raw reports from each demonstration run
+├── .github/
+│   ├── workflows/ci.yml     # unit tests, integration test and demo
+│   ├── ISSUE_TEMPLATE/      # bug report and feature request forms
+│   └── pull_request_template.md
 ├── docker-compose.yml
 ├── requirements.txt
-└── .github/workflows/ci.yml
+├── CONTRIBUTING.md
+└── LICENSE
 ```
 
 ## Prerequisites
@@ -280,7 +284,8 @@ The dashboard labels each metric with its source:
 ## Further documentation
 
 - [`docs/INCIDENT_REPORT.md`](docs/INCIDENT_REPORT.md): a post-incident report built from the measured demo data.
-- [`docs/INTERVIEW_GUIDE.md`](docs/INTERVIEW_GUIDE.md): 15 questions and answers on health checks, load balancing, timeouts, containers, monitoring and incident response, plus Linux troubleshooting commands.
+- [`docs/demo-results/`](docs/demo-results/): raw measured reports from each demonstration run.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): local setup, testing, coding standards and pull request guidelines.
 
 ## Contributing
 
