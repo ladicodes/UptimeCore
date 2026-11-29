@@ -44,8 +44,10 @@ TRAFFIC_PID=$!
 sleep "$FAIL_AFTER"
 
 step "4. Injecting failure: docker $MODE uptimecore-app1"
-FAILURE_AT=$("$PY" -c 'import time; print(time.time())')
-./scripts/simulate_failure.sh app1 "$MODE"
+now() { "$PY" -c 'import time; print(time.time())'; }
+INJECTED_AT=$(now)
+./scripts/simulate_failure.sh app1 "$MODE"   # returns once the container has exited
+STOPPED_AT=$(now)
 
 step "5/6. Waiting for UptimeCore to detect and recover app1..."
 deadline=$((SECONDS + 120))
@@ -65,7 +67,8 @@ for _ in $(seq 10); do curl -sS --max-time 5 http://127.0.0.1:8080/ | sed -E 's/
 kill "$MON_PID"; wait "$MON_PID" 2>/dev/null || true; MON_PID=""
 
 step "8. Measured results (also saved to $OUT/latest.md)"
-"$PY" scripts/demo_report.py "$FAILURE_AT" "$INCIDENTS" "$OUT/traffic.json" "$OUT/latest.md"
+"$PY" scripts/demo_report.py "$MODE" "$INJECTED_AT" "$STOPPED_AT" "$INCIDENTS" "$OUT/traffic.json" "$OUT/latest.md"
+cp "$OUT/latest.md" "$OUT/run-$(date '+%Y%m%d-%H%M%S')-$MODE.md"
 cat "$INCIDENTS" >> logs/incidents.jsonl   # keep demo incidents in the main history
 
 echo
