@@ -1,0 +1,57 @@
+name: uptimecore
+
+# Both app containers use `restart: "no"` on purpose. Docker's own restart
+# policy would bring a stopped container back by itself and hide what
+# UptimeCore's recovery is doing. Ports are bound to 127.0.0.1 only.
+
+services:
+  app1:
+    build: ./app
+    image: uptimecore-app:latest
+    container_name: uptimecore-app1
+    environment:
+      INSTANCE_NAME: app1
+    ports:
+      - "127.0.0.1:5001:5000"
+    restart: "no"
+    networks:
+      backend:
+        ipv4_address: 172.30.50.11
+
+  app2:
+    image: uptimecore-app:latest
+    container_name: uptimecore-app2
+    depends_on:
+      - app1   # only so app1 builds the shared image first
+    environment:
+      INSTANCE_NAME: app2
+    ports:
+      - "127.0.0.1:5002:5000"
+    restart: "no"
+    networks:
+      backend:
+        ipv4_address: 172.30.50.12
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: uptimecore-nginx
+    depends_on:
+      - app1
+      - app2
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+    networks:
+      backend:
+        ipv4_address: 172.30.50.10
+
+# The Docker socket is NOT mounted into any container. Only the UptimeCore
+# monitor, running as a local process on the host, talks to Docker.
+
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24
