@@ -1,0 +1,47 @@
+name: Bug report
+description: Report something in UptimeCore that does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues first.
+        Do not report security vulnerabilities here; see CONTRIBUTING.md.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran, starting from a fresh `./scripts/start.sh` if possible.
+      placeholder: |
+        1. ./scripts/start.sh
+        2. .venv/bin/python -m uptimecore --headless
+        3. ./scripts/simulate_failure.sh app1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Monitor output, the matching line from `logs/incidents.jsonl`, `docker logs` or test failures. Remove anything private.
+      render: text
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. Ubuntu 24.04, macOS 26 with Colima
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Python and Docker versions
+      description: Output of `python3 --version`, `docker --version` and `docker compose version`.
+    validations:
+      required: true
