@@ -81,6 +81,7 @@ class RecoveryManager:
             if attempts > 0:
                 self._sleep(RETRY_BACKOFF_SECONDS)
             attempts += 1
+            action = f"docker restart -t {cfg.restart_timeout} {service.container}"  # recorded even if it fails
             self._restarts[service.container].append(self._clock())
             log.info("%s: recovery attempt %d/%d", service.name, attempts, cfg.max_recovery_attempts)
             try:

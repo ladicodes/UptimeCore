@@ -52,6 +52,7 @@ def test_docker_error_counts_as_failed_attempt():
     assert not result.success
     assert result.attempts == 2
     assert "Cannot connect to the Docker daemon" in result.error
+    assert result.action == "docker restart -t 5 uptimecore-app1"  # what was attempted
 
 
 def test_restart_budget_prevents_restart_loops_across_incidents():
