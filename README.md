@@ -1,5 +1,7 @@
 # UptimeCore
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 UptimeCore is a lightweight, self-healing infrastructure demo written in Python. It runs two instances of a web service behind an Nginx load balancer. When one instance fails, UptimeCore detects it, restarts the container automatically, confirms it is healthy again and records the incident with measured timings.
 
 ## Problem statement
@@ -135,8 +137,8 @@ colima start --cpu 2 --memory 2
 ## Installation
 
 ```bash
-git clone https://github.com/ladicodes/uptimecore.git
-cd uptimecore
+git clone https://github.com/ladicodes/UptimeCore.git
+cd UptimeCore
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -280,6 +282,10 @@ The dashboard labels each metric with its source:
 - [`docs/INCIDENT_REPORT.md`](docs/INCIDENT_REPORT.md): a post-incident report built from the measured demo data.
 - [`docs/INTERVIEW_GUIDE.md`](docs/INTERVIEW_GUIDE.md): 15 questions and answers on health checks, load balancing, timeouts, containers, monitoring and incident response, plus Linux troubleshooting commands.
 
+## Contributing
+
+Contributions are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, testing, coding standards and pull request guidelines. Use the issue templates to [report a bug or request a feature](https://github.com/ladicodes/UptimeCore/issues/new/choose).
+
 ## License
 
-No license has been selected for this project yet. Until a license file is added, default copyright applies, and the code may be viewed but not reused or redistributed without permission.
+UptimeCore is released under the [MIT License](LICENSE). Copyright (c) 2026 Ladipo Samuel.
