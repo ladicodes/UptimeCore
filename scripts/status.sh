@@ -10,7 +10,7 @@ echo
 echo "== Direct health checks"
 for svc in app1:5001 app2:5002; do
   name=${svc%%:*}; port=${svc##*:}
-  if out=$(curl -fsS --max-time 2 -w ' (%{time_total}s)' "http://127.0.0.1:$port/health" 2>&1); then
+  if out=$(curl -fsS --max-time 2 -w ' (%{time_total}s)' "http://127.0.0.1:$port/health" 2>&1 | tr -d '\n'); then
     echo "  $name  UP    $out"
   else
     echo "  $name  DOWN  $out"
