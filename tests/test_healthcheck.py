@@ -55,6 +55,13 @@ def test_http_500_is_unhealthy(http_server):
     assert result.reason == "HTTP 500"
 
 
+def test_non_200_success_code_is_unhealthy(http_server):
+    # urllib does not raise for 2xx codes other than 200; the check must.
+    result = check_http(http_server(status=201), timeout=2)
+    assert not result.ok
+    assert result.reason == "HTTP 201"
+
+
 def test_200_with_bad_status_is_unhealthy(http_server):
     result = check_http(http_server(body=b'{"status": "degraded"}'), timeout=2)
     assert not result.ok

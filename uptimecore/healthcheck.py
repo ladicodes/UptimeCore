@@ -33,6 +33,7 @@ def check_http(url: str, timeout: float) -> CheckResult:
 
     try:
         with _OPENER.open(url, timeout=timeout) as resp:
+            code = resp.status
             body = resp.read(4096)
             latency = elapsed()
     except urllib.error.HTTPError as exc:  # 4xx / 5xx: the server answered
@@ -46,6 +47,8 @@ def check_http(url: str, timeout: float) -> CheckResult:
     except (ConnectionError, OSError) as exc:  # e.g. connection reset mid-response
         return CheckResult(False, None, f"connection error: {_describe(exc)}")
 
+    if code != 200:  # e.g. 204: urllib only raises for 4xx/5xx
+        return CheckResult(False, latency, f"HTTP {code}")
     try:
         status = json.loads(body).get("status")
     except (ValueError, AttributeError):
